@@ -14,6 +14,10 @@ use Illuminate\Notifications\Notifiable;
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
+    public function restaurant(): HasOne
+{
+    return $this->hasOne(Restaurant::class);
+}
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
